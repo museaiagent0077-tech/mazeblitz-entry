@@ -56,6 +56,12 @@ def solve_batch(data):
             pos += 1
         start = grid.index(START)
         grid[start] = WALL
+        # Fast path: E next to S is distance 1, no BFS needed. (S and E
+        # are on different cells, so adjacency means exactly one step.)
+        if (grid[start - 1] == EXIT or grid[start + 1] == EXIT
+                or grid[start - width] == EXIT or grid[start + width] == EXIT):
+            append_out(1)
+            continue
         cur = [start]
         dist = 0
         answer = -1
